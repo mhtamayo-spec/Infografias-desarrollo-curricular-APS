@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NSCL FASE ANÁLISIS – ORIENTAR RA1</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --sena-green:   #00834A;
+    --sena-dark:    #005C34;
+    --amazon-teal:  #007A6E;
+    --accent-gold:  #C89A2E;
+    --light-bg:     #F2F7F5;
+    --pale-green:   #E0EFE8;
+    --text-dark:    #1A2B22;
+    --text-mid:     #3D5448;
+    --text-light:   #F8FBF9;
+    --border:       #B2D4C4;
+    --white:        #FFFFFF;
+  }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: #E8EEE9;
+    display: flex;
+    justify-content: center;
+    padding: 32px 16px;
+    min-height: 100vh;
+  }
+
+  .page {
+    width: 900px;
+    background: var(--white);
+    box-shadow: 0 4px 32px rgba(0,83,52,0.15);
+    overflow: hidden;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--sena-dark);
+    padding: 28px 40px 24px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    border-bottom: 5px solid var(--accent-gold);
+  }
+
+  .header-logo {
+    width: 80px;
+    height: 62px;
+    background: var(--white);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: visible;
+    padding: 6px 8px;
+  }
+
+  .sena-svg {
+    width: 72px;
+    height: 48px;
+  }
+
+  .header-titles {
+    flex: 1;
+  }
+
+  .header-badge {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    margin-bottom: 4px;
+  }
+
+  .header-main {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1;
+    letter-spacing: 0.5px;
+  }
+
+  .header-sub {
+    font-size: 13px;
+    font-weight: 300;
+    color: #A8C8B8;
+    margin-top: 5px;
+    letter-spacing: 0.3px;
+  }
+
+  .header-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--sena-dark);
+    background: var(--accent-gold);
+    padding: 6px 14px;
+    border-radius: 3px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* ── COMPETENCIA STRIP ── */
+  .competencia-bar {
+    background: var(--sena-green);
+    padding: 12px 40px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .comp-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.65);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .comp-divider {
+    width: 1px;
+    height: 28px;
+    background: rgba(255,255,255,0.25);
+  }
+
+  .comp-text {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--white);
+    line-height: 1.35;
+  }
+
+  .comp-code {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    color: var(--accent-gold);
+    font-size: 14px;
+    white-space: nowrap;
+    margin-left: auto;
+    padding-left: 16px;
+  }
+
+  /* ── RESULT DE APRENDIZAJE ── */
+  .ra-block {
+    background: var(--pale-green);
+    margin: 24px 40px 0;
+    border-left: 5px solid var(--sena-green);
+    padding: 14px 20px;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .ra-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--amazon-teal);
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+
+  .ra-text {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text-dark);
+    line-height: 1.4;
+  }
+
+  .ra-code {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    color: var(--sena-green);
+  }
+
+  /* ── MAIN GRID ── */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+    margin: 22px 40px 0;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .col-header {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    background: var(--sena-dark);
+    color: var(--white);
+    padding: 11px 16px;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .col-header:last-child { border-right: none; }
+
+  .col-header span {
+    display: block;
+    font-size: 9px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 1px;
+    margin-top: 2px;
+    text-transform: none;
+  }
+
+  .col-body {
+    padding: 16px;
+    background: var(--white);
+    border-right: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  .col-body:last-child { border-right: none; }
+
+  .item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-bottom: 11px;
+    font-size: 12px;
+    color: var(--text-mid);
+    line-height: 1.4;
+  }
+
+  .item:last-child { margin-bottom: 0; }
+
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--sena-green);
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+
+  .dot.gold { background: var(--accent-gold); }
+  .dot.teal { background: var(--amazon-teal); }
+
+  /* ── EVIDENCIAS ── */
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--amazon-teal);
+    margin: 22px 40px 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .evidencias-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 0 40px;
+  }
+
+  .evidencia-card {
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    overflow: hidden;
+  }
+
+  .ev-header {
+    padding: 9px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .ev-header.conocimiento { background: var(--sena-green); }
+  .ev-header.producto     { background: var(--amazon-teal); }
+
+  .ev-type {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: rgba(255,255,255,0.75);
+    text-transform: uppercase;
+  }
+
+  .ev-code {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--white);
+    margin-left: auto;
+  }
+
+  .ev-body {
+    padding: 12px 14px;
+    font-size: 12px;
+    color: var(--text-mid);
+    line-height: 1.45;
+    background: var(--light-bg);
+  }
+
+  .ev-body strong {
+    display: block;
+    font-size: 12.5px;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+
+  /* ── HORAS Y ESTRATEGIAS ── */
+  .bottom-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 14px 40px 0;
+  }
+
+  .info-card {
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    overflow: hidden;
+  }
+
+  .info-card-header {
+    background: var(--pale-green);
+    padding: 8px 14px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--sena-dark);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .info-card-body {
+    padding: 12px 14px;
+    font-size: 12px;
+    color: var(--text-mid);
+    line-height: 1.5;
+  }
+
+  .hours-row {
+    display: flex;
+    gap: 20px;
+  }
+
+  .hour-block {
+    text-align: center;
+    flex: 1;
+    padding: 8px;
+    background: var(--light-bg);
+    border-radius: 4px;
+  }
+
+  .hour-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--sena-green);
+    line-height: 1;
+  }
+
+  .hour-label {
+    font-size: 10.5px;
+    color: var(--text-mid);
+    margin-top: 3px;
+    line-height: 1.3;
+  }
+
+  .estrategia-tag {
+    display: inline-block;
+    background: var(--pale-green);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 5px 11px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--sena-dark);
+    margin: 3px 4px 3px 0;
+  }
+
+  /* ── CRITERIOS ── */
+  .criterios-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 14px 40px 0;
+  }
+
+  .criterio-item {
+    background: var(--light-bg);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    border-top: 3px solid var(--sena-green);
+    padding: 12px 12px 14px;
+  }
+
+  .criterio-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 5px;
+  }
+
+  .criterio-text {
+    font-size: 11.5px;
+    color: var(--text-mid);
+    line-height: 1.4;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    margin-top: 22px;
+    background: var(--sena-dark);
+    padding: 14px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 3px solid var(--accent-gold);
+  }
+
+  .footer-left {
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .footer-left strong {
+    color: rgba(255,255,255,0.85);
+    font-weight: 600;
+  }
+
+  .footer-right {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: var(--accent-gold);
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-titles">
+      <!-- Logo + Regional en la misma línea -->
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:7px;">
+        <div style="background:#fff; border-radius:5px; padding:5px 10px; display:flex; align-items:center; flex-shrink:0;">
+          <svg viewBox="0 0 110 40" width="110" height="40" xmlns="http://www.w3.org/2000/svg">
+            <rect width="110" height="40" fill="white"/>
+            <text x="3" y="30" font-family="Arial Black, sans-serif" font-weight="900" font-size="26" fill="#00834A" letter-spacing="4">SENA</text>
+            <rect x="3" y="33" width="104" height="3" fill="#C89A2E"/>
+          </svg>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:2px;">
+          <div style="font-family:'Barlow Condensed',sans-serif; font-size:11px; font-weight:700; letter-spacing:2px; color:rgba(255,255,255,0.6); text-transform:uppercase;">Servicio Nacional de Aprendizaje</div>
+          <div style="font-family:'Barlow Condensed',sans-serif; font-size:11px; font-weight:700; letter-spacing:1.5px; color:rgba(255,255,255,0.6); text-transform:uppercase;">Centro de Formación de Talento Humano en Salud</div>
+          <div style="font-family:'Barlow Condensed',sans-serif; font-size:15px; font-weight:700; letter-spacing:1.5px; color:var(--accent-gold); text-transform:uppercase;">Regional Distrito Capital</div>
+        </div>
+      </div>
+      <div style="font-family:'Barlow Condensed',sans-serif; font-size:11px; font-weight:600; letter-spacing:1.5px; color:rgba(255,255,255,0.55); text-transform:uppercase; margin-bottom:4px;">Programa Auxiliar Promotor de Salud</div>
+
+    </div>
+    <div class="header-tag">FASE<br>ANÁLISIS</div>
+  </div>
+
+  <!-- AP1 -->
+  <div style="background:#007A6E; padding:11px 40px; display:flex; align-items:center; gap:14px;">
+    <div style="font-family:'Barlow Condensed',sans-serif; font-size:13px; font-weight:800; letter-spacing:2px; color:var(--accent-gold); white-space:nowrap; flex-shrink:0;">AP1</div>
+    <div style="width:1px; height:24px; background:rgba(255,255,255,0.25); flex-shrink:0;"></div>
+    <div style="font-size:13px; font-weight:500; color:#fff; line-height:1.4;">Caracterizar las capacidades, necesidades y condiciones del territorio según lineamientos de la Estrategia de Vigilancia Basada en la Comunidad (VBC).</div>
+  </div>
+
+  <!-- COMPETENCIA -->
+  <div class="competencia-bar">
+    <div class="comp-label">Competencia</div>
+    <div class="comp-divider"></div>
+    <div class="comp-text">Orientar personas según características poblacionales y normativa de salud</div>
+    <div class="comp-code">230101266</div>
+  </div>
+
+  <!-- RESULTADO DE APRENDIZAJE -->
+  <div class="ra-block">
+    <div class="ra-label">Resultado de Aprendizaje · RA1</div>
+    <div class="ra-text">
+      <span class="ra-code">230101266-01 &nbsp;·&nbsp;</span>
+      Reconocer el Sistema General de Seguridad Social en Salud (SGSSS) teniendo en cuenta el marco normativo y el contexto territorial.
+    </div>
+  </div>
+
+  <!-- MAIN GRID: SABERES / PROCESO / ACTIVIDADES -->
+  <div class="section-title">Estructura de formación</div>
+
+  <div class="main-grid">
+    <div class="col-header">Saberes de Conceptos y Principios</div>
+    <div class="col-header">Saberes de Proceso</div>
+    <div class="col-header">CRITERIOS DE EVALUACIÓN</div>
+
+    <!-- Col 1: Saberes -->
+    <div class="col-body">
+      <div class="item"><div class="dot"></div>Conceptos básicos de Política Pública: Estado, territorialidad, salud y necesidades humanas.</div>
+      <div class="item"><div class="dot"></div>Marco constitucional para la población diversa: concepto, normativa, aspectos clave.</div>
+      <div class="item"><div class="dot"></div>Derecho fundamental a la Salud: concepto, principios, deberes, derechos y normativa.</div>
+      <div class="item"><div class="dot"></div>Generalidades del SGSSS: concepto, estructura, actores, objetivos, enfoques, modelos y principios.</div>
+      <div class="item"><div class="dot"></div>Oferta de servicios en red y afiliación al sistema de salud: principios y tipos.</div>
+    </div>
+
+    <!-- Col 2: Proceso -->
+    <div class="col-body">
+      <div class="item"><div class="dot gold"></div>Identificar conceptos básicos de Estado, marco constitucional y políticas públicas en salud.</div>
+      <div class="item"><div class="dot gold"></div>Describir las generalidades y componentes del SGSSS.</div>
+      <div class="item"><div class="dot gold"></div>Identificar las características del enfoque diferencial de derechos.</div>
+      <div class="item"><div class="dot gold"></div>Identificar las redes integradas de atención en salud (RIAS).</div>
+      <div class="item"><div class="dot gold"></div>Comprender el alcance de la interseccionalidad territorial y metodologías del trabajo en red.</div>
+      <div class="item"><div class="dot gold"></div>Reconocer políticas públicas en salud en los planes de desarrollo.</div>
+    </div>
+
+    <!-- Col 3: Criterios -->
+    <div class="col-body">
+      <div style="display:flex; flex-direction:column; gap:6px;">
+        <div style="display:flex; gap:7px; align-items:flex-start; font-size:11px; color:#3D5448; line-height:1.35;"><div style="font-family:'Barlow Condensed',sans-serif; font-weight:800; color:#B2D4C4; font-size:14px; line-height:1; flex-shrink:0;">01</div>Comprende conceptos básicos de política pública y marco constitucional para población diversa.</div>
+        <div style="display:flex; gap:7px; align-items:flex-start; font-size:11px; color:#3D5448; line-height:1.35;"><div style="font-family:'Barlow Condensed',sans-serif; font-weight:800; color:#B2D4C4; font-size:14px; line-height:1; flex-shrink:0;">02</div>Comprende el contexto y los principios del SGSSS según normativa vigente.</div>
+        <div style="display:flex; gap:7px; align-items:flex-start; font-size:11px; color:#3D5448; line-height:1.35;"><div style="font-family:'Barlow Condensed',sans-serif; font-weight:800; color:#B2D4C4; font-size:14px; line-height:1; flex-shrink:0;">03</div>Reconoce las características del enfoque diferencial de derechos según lineamientos establecidos.</div>
+        <div style="display:flex; gap:7px; align-items:flex-start; font-size:11px; color:#3D5448; line-height:1.35;"><div style="font-family:'Barlow Condensed',sans-serif; font-weight:800; color:#B2D4C4; font-size:14px; line-height:1; flex-shrink:0;">04</div>Identifica el alcance de la interseccionalidad territorial, principios y metodologías del trabajo en red.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AA1 ACTIVIDAD -->
+  <div style="margin: 18px 40px 0; border:1px solid var(--border); border-radius:6px; overflow:hidden;">
+    <div style="background:var(--sena-dark); padding:10px 18px; font-family:'Barlow Condensed',sans-serif; font-size:12px; font-weight:700; letter-spacing:1.8px; text-transform:uppercase; color:var(--white);">Actividad de Aprendizaje</div>
+    <div style="padding:14px 18px; background:var(--light-bg); display:flex; gap:20px; align-items:flex-start;">
+      <div style="flex:1;">
+        <div style="font-family:'Barlow Condensed',sans-serif; font-weight:700; color:#005C34; font-size:13px; margin-bottom:5px;">AN-230101266-AA1</div>
+        <div style="font-size:12.5px; color:#3D5448; line-height:1.45;">Identificar los conceptos básicos del Sistema General de Seguridad en Salud según marco normativo y contexto territorial.</div>
+      </div>
+      <div style="display:flex; gap:10px; flex-shrink:0;">
+        <div style="background:var(--white); border:1px solid var(--border); border-radius:5px; padding:10px 16px; text-align:center; min-width:70px;">
+          <div style="font-family:'Barlow Condensed',sans-serif; font-size:28px; font-weight:800; color:#00834A; line-height:1;">12</div>
+          <div style="font-size:10px; color:#3D5448; margin-top:2px;">hrs. Directas</div>
+        </div>
+        <div style="background:var(--white); border:1px solid var(--border); border-radius:5px; padding:10px 16px; text-align:center; min-width:70px;">
+          <div style="font-family:'Barlow Condensed',sans-serif; font-size:28px; font-weight:800; color:#007A6E; line-height:1;">3</div>
+          <div style="font-size:10px; color:#3D5448; margin-top:2px;">hrs. Independ.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EVIDENCIAS -->
+  <div class="section-title">Evidencias de aprendizaje</div>
+
+  <div class="evidencias-row">
+    <div class="evidencia-card">
+      <div class="ev-header conocimiento">
+        <div class="ev-type">Evidencia de Conocimiento</div>
+        <div class="ev-code">EV01</div>
+      </div>
+      <div class="ev-body">
+        <strong>AN-230101266-AA1-RA1-EV01</strong>
+        Prueba de conocimientos sobre características del SGSSS, interseccionalidad, políticas públicas y enfoque diferencial de derechos.
+      </div>
+    </div>
+    <div class="evidencia-card">
+      <div class="ev-header producto">
+        <div class="ev-type">Evidencia de Producto</div>
+        <div class="ev-code">EV02</div>
+      </div>
+      <div class="ev-body">
+        <strong>AN-230101266-AA1-RA1-EV02</strong>
+        Taller sobre Estructura del SOGCS, RIAS y Portafolio de servicios de salud.
+      </div>
+    </div>
+  </div>
+
+  <!-- ESTRATEGIAS DIDÁCTICAS -->
+  <div class="section-title">Estrategias didácticas activas</div>
+
+  <div style="margin: 0 40px; display:flex; gap:14px; flex-wrap:wrap;">
+    <div style="display:flex; align-items:center; gap:10px; background:#F2F7F5; border:1px solid #B2D4C4; border-radius:5px; padding:12px 18px; flex:1; min-width:200px;">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="10" stroke="#00834A" stroke-width="1.5"/><path d="M7 11l3 3 5-5" stroke="#00834A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div>
+        <div style="font-family:'Barlow Condensed',sans-serif; font-size:11px; font-weight:700; letter-spacing:1.5px; color:#007A6E; text-transform:uppercase;">Metodología 1</div>
+        <div style="font-size:13px; font-weight:600; color:#1A2B22; margin-top:2px;">Aprendizaje Basado en Competencias</div>
+      </div>
+    </div>
+    <div style="display:flex; align-items:center; gap:10px; background:#F2F7F5; border:1px solid #B2D4C4; border-radius:5px; padding:12px 18px; flex:1; min-width:200px;">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="10" stroke="#C89A2E" stroke-width="1.5"/><path d="M7 11l3 3 5-5" stroke="#C89A2E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div>
+        <div style="font-family:'Barlow Condensed',sans-serif; font-size:11px; font-weight:700; letter-spacing:1.5px; color:#C89A2E; text-transform:uppercase;">Metodología 2</div>
+        <div style="font-size:13px; font-weight:600; color:#1A2B22; margin-top:2px;">Aprendizaje Significativo</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-left">
+      <strong>SENA · Servicio Nacional de Aprendizaje</strong><br>
+      Centro de Formación de Talento Humano en Salud · Regional Distrito Capital · Programa Auxiliar Promotor de Salud
+    </div>
+    <div class="footer-right">Fase Análisis</div>
+  </div>
+
+</div>
+</body>
+</html>
